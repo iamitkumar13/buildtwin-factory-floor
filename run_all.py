@@ -14,10 +14,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
 def step(title: str, argv: list[str]) -> None:
-    print(f"\n=== {title} ===")
+    # flush so the header lands before the child process's output
+    print(f"\n=== {title} ===", flush=True)
     result = subprocess.run([sys.executable] + argv, cwd=ROOT)
     if result.returncode != 0:
-        print(f"FAILED: {title}")
+        print(f"FAILED: {title}", flush=True)
         sys.exit(result.returncode)
 
 
