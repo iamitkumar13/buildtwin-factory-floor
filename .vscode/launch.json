@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run ALL (pipeline + tests + agent eval)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_all.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Part 1 pipeline only",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.part1.pipeline",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Part 2 agent eval only",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.part2.eval.run_eval",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
