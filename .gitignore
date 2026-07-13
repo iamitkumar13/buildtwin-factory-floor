@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# the lexical vector cache is rebuilt deterministically at first run
+data/cache/
+# scratch traces from ad-hoc smoke tests (committed traces live in traces/*.json)
+traces/_smoke/

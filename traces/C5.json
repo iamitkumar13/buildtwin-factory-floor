@@ -1,0 +1,289 @@
+{
+  "question_id": "C5",
+  "question": "Is opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nIs opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule?\n### PREVIOUS_TURN\n{\"question\": \"What minimum opening edge clearance did pre-2020 legacy projects use?\", \"intent\": \"clearance_governing\", \"panel_ids\": []}\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"clearance_violations\", \"panel_ids\": [\"WP-108\"], \"opening_ids\": [\"WP-108-O1\"], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"Is opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule? minimum opening edge clearance panel edge specification customer amendment perimeter\"}"
+    },
+    {
+      "seq": 1,
+      "type": "tool_call",
+      "tool": "clearance_check",
+      "args": {
+        "min_clearance_mm": 100.0,
+        "perimeter_min_clearance_mm": 150.0,
+        "panel_id": "WP-108"
+      },
+      "result": {
+        "min_clearance_mm": 100.0,
+        "perimeter_min_clearance_mm": 150.0,
+        "openings": [
+          {
+            "panel": "WP-108",
+            "panel_name": "Wall Panel W-C-02",
+            "opening": "WP-108-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 100.0,
+              "right": 2300.0,
+              "bottom": 1000.0,
+              "top": 800.0
+            },
+            "min_actual_mm": 100.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-108",
+            "panel_name": "Wall Panel W-C-02",
+            "opening": "WP-108-O2",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 1180.0,
+              "right": 1120.0,
+              "bottom": 2000.0,
+              "top": 60.0
+            },
+            "min_actual_mm": 60.0,
+            "compliant": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[10_travel_policy | ACTIVE] Security clearance for data-center site visits must be requested 10 days in advance. Visitors need clearance badges at all times; minimum clearance level B for the perimeter zone and level A for white space. Travel weight allowance is 23 kg per checked bag; transport between terminals is by shuttle. Height-restricted parking (2,100 mm) at the Alpine office.\n[13_lifting_note | ACTIVE] - Lifting anchors must sit within 150 mm of the top edge of the panel and at 0.2L to 0.25L from each end where L is panel width.\n(none)",
+      "retrieved_context_tokens": 340,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nIs opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule?\n### PLAN\n{\"intent\": \"clearance_violations\", \"panel_ids\": [\"WP-108\"], \"opening_ids\": [\"WP-108-O1\"], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"Is opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule? minimum opening edge clearance panel edge specification customer amendment perimeter\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{\"default_clearance\": {\"value\": 100.0, \"doc_id\": \"02_project_spec_rev_B\"}, \"perimeter_clearance\": {\"value\": 150.0, \"doc_id\": \"03_customer_amendment_CA07\"}}\n### CONTEXT\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[10_travel_policy | ACTIVE] Security clearance for data-center site visits must be requested 10 days in advance. Visitors need clearance badges at all times; minimum clearance level B for the perimeter zone and level A for white space. Travel weight allowance is 23 kg per checked bag; transport between terminals is by shuttle. Height-restricted parking (2,100 mm) at the Alpine office.\n[13_lifting_note | ACTIVE] - Lifting anchors must sit within 150 mm of the top edge of the panel and at 0.2L to 0.25L from each end where L is panel width.\n### TOOL_RESULTS\n{\"clearance_check\": {\"min_clearance_mm\": 100.0, \"perimeter_min_clearance_mm\": 150.0, \"openings\": [{\"panel\": \"WP-108\", \"panel_name\": \"Wall Panel W-C-02\", \"opening\": \"WP-108-O1\", \"is_perimeter_panel\": false, \"required_min_mm\": 100.0, \"evaluable\": true, \"clearances_mm\": {\"left\": 100.0, \"right\": 2300.0, \"bottom\": 1000.0, \"top\": 800.0}, \"min_actual_mm\": 100.0, \"compliant\": true}, {\"panel\": \"WP-108\", \"panel_name\": \"Wall Panel W-C-02\", \"opening\": \"WP-108-O2\", \"is_perimeter_panel\": false, \"required_min_mm\": 100.0, \"evaluable\": true, \"clearances_mm\": {\"left\": 1180.0, \"right\": 1120.0, \"bottom\": 2000.0, \"top\": 60.0}, \"min_actual_mm\": 60.0, \"compliant\": false}]}}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"Yes -- opening WP-108-O1 on WP-108 is compliant: its minimum edge distance is 100 mm and the governing rule requires >= 100 mm ('exactly the minimum' is compliant, R4/S1).\", \"citations\": [\"02_project_spec_rev_B\", \"03_customer_amendment_CA07\"], \"numeric_claims\": [{\"tool\": \"clearance_check\", \"args\": {\"min_clearance_mm\": 100.0, \"perimeter_min_clearance_mm\": 150.0}, \"derive\": {\"kind\": \"violations\", \"only\": [\"WP-108-O1\"]}, \"value\": []}], \"no_answer\": false}"
+    },
+    {
+      "seq": 3,
+      "type": "tool_call",
+      "tool": "clearance_check",
+      "args": {
+        "min_clearance_mm": 100.0,
+        "perimeter_min_clearance_mm": 150.0
+      },
+      "result": {
+        "min_clearance_mm": 100.0,
+        "perimeter_min_clearance_mm": 150.0,
+        "openings": [
+          {
+            "panel": "WP-101",
+            "panel_name": "Wall Panel W-A-01",
+            "opening": "WP-101-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 1000.0,
+              "right": 1000.0,
+              "bottom": 900.0,
+              "top": 900.0
+            },
+            "min_actual_mm": 900.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-102",
+            "panel_name": "Wall Panel W-A-02",
+            "opening": "WP-102-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": false,
+            "compliant": null,
+            "reason": "opening geometry invalid (outside panel outline, R3)"
+          },
+          {
+            "panel": "WP-103",
+            "panel_name": "Wall Panel W-A-03",
+            "opening": "WP-103-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 600.0,
+              "right": 1900.0,
+              "bottom": 800.0,
+              "top": 1100.0
+            },
+            "min_actual_mm": 600.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-103",
+            "panel_name": "Wall Panel W-A-03",
+            "opening": "WP-103-O2",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 1200.0,
+              "right": 1300.0,
+              "bottom": 900.0,
+              "top": 900.0
+            },
+            "min_actual_mm": 900.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-104",
+            "panel_name": "Wall Panel W-B-01",
+            "opening": "WP-104-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 1100.0,
+              "right": 1300.0,
+              "bottom": 950.0,
+              "top": 900.0
+            },
+            "min_actual_mm": 900.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-106",
+            "panel_name": "Wall Panel W-B-03",
+            "opening": "WP-106-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 900.0,
+              "right": 900.0,
+              "bottom": 800.0,
+              "top": 800.0
+            },
+            "min_actual_mm": 800.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-107",
+            "panel_name": "Wall Panel W-C-01",
+            "opening": "WP-107-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": false,
+            "compliant": null,
+            "reason": "opening geometry invalid (outside panel outline, R3)"
+          },
+          {
+            "panel": "WP-108",
+            "panel_name": "Wall Panel W-C-02",
+            "opening": "WP-108-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 100.0,
+              "right": 2300.0,
+              "bottom": 1000.0,
+              "top": 800.0
+            },
+            "min_actual_mm": 100.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-108",
+            "panel_name": "Wall Panel W-C-02",
+            "opening": "WP-108-O2",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 1180.0,
+              "right": 1120.0,
+              "bottom": 2000.0,
+              "top": 60.0
+            },
+            "min_actual_mm": 60.0,
+            "compliant": false
+          },
+          {
+            "panel": "WP-109",
+            "panel_name": "Wall Panel W-C-03 (perimeter mega-panel)",
+            "opening": "WP-109-O1",
+            "is_perimeter_panel": true,
+            "required_min_mm": 150.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 2000.0,
+              "right": 9300.0,
+              "bottom": 150.0,
+              "top": 950.0
+            },
+            "min_actual_mm": 150.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-109",
+            "panel_name": "Wall Panel W-C-03 (perimeter mega-panel)",
+            "opening": "WP-109-O2",
+            "is_perimeter_panel": true,
+            "required_min_mm": 150.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 6000.0,
+              "right": 4700.0,
+              "bottom": 1200.0,
+              "top": 1100.0
+            },
+            "min_actual_mm": 1100.0,
+            "compliant": true
+          },
+          {
+            "panel": "WP-110",
+            "panel_name": "Wall Panel W-D-01",
+            "opening": "WP-110-O1",
+            "is_perimeter_panel": false,
+            "required_min_mm": 100.0,
+            "evaluable": true,
+            "clearances_mm": {
+              "left": 997.0,
+              "right": 997.0,
+              "bottom": 901.0,
+              "top": 901.0
+            },
+            "min_actual_mm": 901.0,
+            "compliant": true
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 5,
+      "type": "final_answer",
+      "answer": "Yes -- opening WP-108-O1 on WP-108 is compliant: its minimum edge distance is 100 mm and the governing rule requires >= 100 mm ('exactly the minimum' is compliant, R4/S1).\nSources: 02_project_spec_rev_B, 03_customer_amendment_CA07",
+      "citations": [
+        "02_project_spec_rev_B",
+        "03_customer_amendment_CA07"
+      ],
+      "verified": true
+    }
+  ]
+}

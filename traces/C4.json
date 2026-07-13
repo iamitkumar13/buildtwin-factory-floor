@@ -1,0 +1,45 @@
+{
+  "question_id": "C4",
+  "question": "What minimum opening edge clearance did pre-2020 legacy projects use?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nWhat minimum opening edge clearance did pre-2020 legacy projects use?\n### PREVIOUS_TURN\n{\"question\": \"What is the maximum cargo width for transport to the site?\", \"intent\": \"transport\", \"panel_ids\": []}\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"clearance_governing\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": true, \"store_decision\": null, \"query\": \"What minimum opening edge clearance did pre-2020 legacy projects use? minimum opening edge clearance panel edge specification customer amendment perimeter legacy archived historical\"}"
+    },
+    {
+      "seq": 1,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[05_legacy_note_2019 | ARCHIVED] Historical values used on pre-2020 precast projects:\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n(none)",
+      "retrieved_context_tokens": 277,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat minimum opening edge clearance did pre-2020 legacy projects use?\n### PLAN\n{\"intent\": \"clearance_governing\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": true, \"store_decision\": null, \"query\": \"What minimum opening edge clearance did pre-2020 legacy projects use? minimum opening edge clearance panel edge specification customer amendment perimeter legacy archived historical\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[05_legacy_note_2019 | ARCHIVED] Historical values used on pre-2020 precast projects:\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"The governing minimum opening edge clearance for this project is 75 mm, set by 05_legacy_note_2019 (- clause). NOTE: this value comes from an ARCHIVED legacy note; it is historical reference only and is NOT governing on current projects.\", \"citations\": [\"05_legacy_note_2019\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 2,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 3,
+      "type": "final_answer",
+      "answer": "The governing minimum opening edge clearance for this project is 75 mm, set by 05_legacy_note_2019 (- clause). NOTE: this value comes from an ARCHIVED legacy note; it is historical reference only and is NOT governing on current projects.\nSources: 05_legacy_note_2019",
+      "citations": [
+        "05_legacy_note_2019"
+      ],
+      "verified": true
+    }
+  ]
+}

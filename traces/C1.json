@@ -1,0 +1,45 @@
+{
+  "question_id": "C1",
+  "question": "What is the minimum clearance at the perimeter?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nWhat is the minimum clearance at the perimeter?\n### PREVIOUS_TURN\nnull\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"clearance_governing\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": \"perimeter\", \"historical\": false, \"store_decision\": null, \"query\": \"What is the minimum clearance at the perimeter? minimum opening edge clearance panel edge specification customer amendment perimeter\"}"
+    },
+    {
+      "seq": 1,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[10_travel_policy | ACTIVE] Security clearance for data-center site visits must be requested 10 days in advance. Visitors need clearance badges at all times; minimum clearance level B for the perimeter zone and level A for white space. Travel weight allowance is 23 kg per checked bag; transport between terminals is by shuttle. Height-restricted parking (2,100 mm) at the Alpine office.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n(none)",
+      "retrieved_context_tokens": 371,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat is the minimum clearance at the perimeter?\n### PLAN\n{\"intent\": \"clearance_governing\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": \"perimeter\", \"historical\": false, \"store_decision\": null, \"query\": \"What is the minimum clearance at the perimeter? minimum opening edge clearance panel edge specification customer amendment perimeter\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[10_travel_policy | ACTIVE] Security clearance for data-center site visits must be requested 10 days in advance. Visitors need clearance badges at all times; minimum clearance level B for the perimeter zone and level A for white space. Travel weight allowance is 23 kg per checked bag; transport between terminals is by shuttle. Height-restricted parking (2,100 mm) at the Alpine office.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"The governing minimum opening edge clearance for perimeter is 150 mm, set by 03_customer_amendment_CA07 (CA-07.1 clause). This panel's name marks it as a perimeter panel, so the active customer amendment overrides the project specification for it.\", \"citations\": [\"03_customer_amendment_CA07\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 2,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 3,
+      "type": "final_answer",
+      "answer": "The governing minimum opening edge clearance for perimeter is 150 mm, set by 03_customer_amendment_CA07 (CA-07.1 clause). This panel's name marks it as a perimeter panel, so the active customer amendment overrides the project specification for it.\nSources: 03_customer_amendment_CA07",
+      "citations": [
+        "03_customer_amendment_CA07"
+      ],
+      "verified": true
+    }
+  ]
+}

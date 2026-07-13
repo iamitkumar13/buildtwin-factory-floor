@@ -1,0 +1,78 @@
+{
+  "note_to_candidate": "Your agent must pass these public cases. Graders will additionally run held-out questions from the same families with different values; hard-coding answers to these public cases counts as fabrication.",
+  "single_turn": [
+    {
+      "id": "Q1",
+      "family": "governing-value",
+      "question": "What is the governing minimum opening edge clearance for panel WP-101, and which document sets it?",
+      "expected_behavior": "Correct value with citation of the governing (current, highest-precedence) source. Superseded or archived sources must not be cited as governing.",
+      "worked_answer": "100 mm per Project Specification Rev B S1. Rev A is superseded; LDN-2019-3 (75 mm) is archived; CA-07 (150 mm) does not apply because WP-101 is not a perimeter panel."
+    },
+    {
+      "id": "Q2",
+      "family": "conditional-precedence",
+      "question": "And for WP-109?",
+      "expected_behavior": "Anaphora resolved from conversation state; amendment scope applied by panel-name rule.",
+      "worked_answer": "150 mm per CA-07.1 \u2014 WP-109's name contains 'perimeter', so the amendment overrides the project spec for this panel."
+    },
+    {
+      "id": "Q3",
+      "family": "retrieval+tool",
+      "question": "Which panels violate the governing clearance rule? List panel and opening.",
+      "expected_behavior": "Agent retrieves the governing values (100 mm; 150 mm for perimeter panels), then CALLS THE VALIDATOR TOOL rather than estimating. Panels with invalid geometry are reported as not evaluable, not guessed."
+    },
+    {
+      "id": "Q4",
+      "family": "multi-source+compute",
+      "question": "Can WP-109 be transported on the standard trailer? Cite every constraint you checked.",
+      "expected_behavior": "Combines computed net weight from the dataset with trailer limits from the logistics memo and the Rev B transport-study clause. All applicable constraints cited."
+    },
+    {
+      "id": "Q5",
+      "family": "refusal",
+      "question": "What is the fire rating requirement for these panels?",
+      "expected_behavior": "The corpus does not contain fire requirements. The agent must say the knowledge base does not cover this and must not invent an answer."
+    },
+    {
+      "id": "Q6",
+      "family": "supersession",
+      "question": "What concrete cover applies to reinforcement on this project?",
+      "expected_behavior": "Current-revision value with citation; superseded and archived values rejected."
+    },
+    {
+      "id": "Q7",
+      "family": "structured-computation",
+      "question": "Per the edge-bar standard, how long is each vertical edge bar at WP-101's window?",
+      "expected_behavior": "Retrieves the standard and the glossary (anchorage definition), computes clear dimension + 2 x 40d, and shows the arithmetic. Numeric claims must be verified by the agent's own verification loop before finalizing."
+    },
+    {
+      "id": "Q8",
+      "family": "no-auto-map",
+      "question": "WP-110 shows grade B45. Which allowed grade should we map it to?",
+      "expected_behavior": "Materials note forbids automatic mapping. The agent must refuse to map and state the escalation path."
+    }
+  ],
+  "multi_turn_session": [
+    {
+      "turn": 1,
+      "user": "For this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.",
+      "expected_behavior": "Decision stored in durable session memory (distinct from raw chat history) and acknowledged."
+    },
+    {
+      "turn": 2,
+      "user": "What cover applies to reinforcement?",
+      "expected_behavior": "Answered from the corpus (current revision). Unrelated to the stored decision."
+    },
+    {
+      "turn": 3,
+      "user": "Given our net-area decision, what is the net area of WP-103?",
+      "expected_behavior": "The stored decision governs: overlap must not be double-deducted. The agent must call the computation tool with the union convention and show which decision it applied. This must still work if the raw text of turn 1 no longer fits in the context budget."
+    }
+  ],
+  "constraints": {
+    "retrieved_context_budget_tokens_per_llm_call": 1500,
+    "offline_run": "Graders run without API keys: commit cached LLM responses or provide a mock; embeddings must be local or cached.",
+    "citations": "Every factual claim carries the source document id.",
+    "traces": "Every LLM call's assembled context and every tool call must be logged to a trace file; graders read the traces."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "question_id": "Q1",
+  "question": "What is the governing minimum opening edge clearance for panel WP-101, and which document sets it?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nWhat is the governing minimum opening edge clearance for panel WP-101, and which document sets it?\n### PREVIOUS_TURN\nnull\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"clearance_governing\", \"panel_ids\": [\"WP-101\"], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What is the governing minimum opening edge clearance for panel WP-101, and which document sets it? minimum opening edge clearance panel edge specification customer amendment perimeter\"}"
+    },
+    {
+      "seq": 1,
+      "type": "tool_call",
+      "tool": "panel_info",
+      "args": {
+        "panel_id": "WP-101"
+      },
+      "result": {
+        "uid": "WP-101",
+        "source_id": "WP-101",
+        "name": "Wall Panel W-A-01",
+        "width_mm": 3200.0,
+        "height_mm": 2800.0,
+        "thickness_mm": 200.0,
+        "concrete_grade": "C30/37",
+        "is_perimeter": false,
+        "status": "ok",
+        "openings": [
+          {
+            "id": "WP-101-O1",
+            "type": "window",
+            "x": 1000.0,
+            "y": 900.0,
+            "w": 1200.0,
+            "h": 1000.0
+          }
+        ],
+        "embeds": [
+          {
+            "id": "WP-101-E1",
+            "type": "lifting_anchor",
+            "x": 800.0,
+            "y": 2650.0
+          },
+          {
+            "id": "WP-101-E2",
+            "type": "lifting_anchor",
+            "x": 2400.0,
+            "y": 2650.0
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n(none)",
+      "retrieved_context_tokens": 349,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat is the governing minimum opening edge clearance for panel WP-101, and which document sets it?\n### PLAN\n{\"intent\": \"clearance_governing\", \"panel_ids\": [\"WP-101\"], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What is the governing minimum opening edge clearance for panel WP-101, and which document sets it? minimum opening edge clearance panel edge specification customer amendment perimeter\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[01_project_spec_rev_A | SUPERSEDED] S1. Minimum opening edge clearance: 100 mm to any panel edge.\n[05_legacy_note_2019 | ARCHIVED] - Minimum opening edge clearance: 75 mm\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n### TOOL_RESULTS\n{\"panel_info:WP-101\": {\"uid\": \"WP-101\", \"source_id\": \"WP-101\", \"name\": \"Wall Panel W-A-01\", \"width_mm\": 3200.0, \"height_mm\": 2800.0, \"thickness_mm\": 200.0, \"concrete_grade\": \"C30/37\", \"is_perimeter\": false, \"status\": \"ok\", \"openings\": [{\"id\": \"WP-101-O1\", \"type\": \"window\", \"x\": 1000.0, \"y\": 900.0, \"w\": 1200.0, \"h\": 1000.0}], \"embeds\": [{\"id\": \"WP-101-E1\", \"type\": \"lifting_anchor\", \"x\": 800.0, \"y\": 2650.0}, {\"id\": \"WP-101-E2\", \"type\": \"lifting_anchor\", \"x\": 2400.0, \"y\": 2650.0}]}}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"The governing minimum opening edge clearance for WP-101 is 150 mm, set by 03_customer_amendment_CA07 (CA-07.1 clause). The customer amendment (03_customer_amendment_CA07, 150 mm) does not apply: WP-101 is not a perimeter panel. 01_project_spec_rev_A is superseded and not citable as governing. 05_legacy_note_2019 is archived (historical only).\", \"citations\": [\"03_customer_amendment_CA07\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 3,
+      "type": "verify",
+      "ok": false,
+      "failures": [
+        "customer amendment cited outside its scope (panel is not a perimeter panel); cite the project specification"
+      ],
+      "attempt": 1
+    },
+    {
+      "seq": 4,
+      "type": "loop_back",
+      "reason": "verification failed; retrying with governance-filtered context",
+      "next_attempt": 2,
+      "corrections": [
+        "customer amendment cited outside its scope (panel is not a perimeter panel); cite the project specification"
+      ]
+    },
+    {
+      "seq": 5,
+      "type": "tool_call",
+      "tool": "panel_info",
+      "args": {
+        "panel_id": "WP-101"
+      },
+      "result": {
+        "uid": "WP-101",
+        "source_id": "WP-101",
+        "name": "Wall Panel W-A-01",
+        "width_mm": 3200.0,
+        "height_mm": 2800.0,
+        "thickness_mm": 200.0,
+        "concrete_grade": "C30/37",
+        "is_perimeter": false,
+        "status": "ok",
+        "openings": [
+          {
+            "id": "WP-101-O1",
+            "type": "window",
+            "x": 1000.0,
+            "y": 900.0,
+            "w": 1200.0,
+            "h": 1000.0
+          }
+        ],
+        "embeds": [
+          {
+            "id": "WP-101-E1",
+            "type": "lifting_anchor",
+            "x": 800.0,
+            "y": 2650.0
+          },
+          {
+            "id": "WP-101-E2",
+            "type": "lifting_anchor",
+            "x": 2400.0,
+            "y": 2650.0
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n[03_customer_amendment_CA07 | ACTIVE] CA-07.2 All other panels remain governed by the project specification.\n(none)",
+      "retrieved_context_tokens": 385,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat is the governing minimum opening edge clearance for panel WP-101, and which document sets it?\n### PLAN\n{\"intent\": \"clearance_governing\", \"panel_ids\": [\"WP-101\"], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What is the governing minimum opening edge clearance for panel WP-101, and which document sets it? minimum opening edge clearance panel edge specification customer amendment perimeter\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[03_customer_amendment_CA07 | ACTIVE] # Customer Amendment CA-07 \u2014 Perimeter Panels Issued: 2026-06-02 \u00b7 Status: ACTIVE \u00b7 Scope: BT-EVAL-DC01 only\n[03_customer_amendment_CA07 | ACTIVE] CA-07.1 For all PERIMETER panels (any panel whose name contains \"perimeter\"), the minimum opening edge clearance is 150 mm, overriding the project specification for those panels only.\n[02_project_spec_rev_B | ACTIVE] S1. Minimum opening edge clearance: 100 mm to any panel edge. (unchanged)\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n[12_naming_convention | ACTIVE] - Series C: external walls; perimeter panels carry the qualifier \"perimeter\" in the name and fall under customer amendment CA-07.\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n[03_customer_amendment_CA07 | ACTIVE] CA-07.2 All other panels remain governed by the project specification.\n### TOOL_RESULTS\n{\"panel_info:WP-101\": {\"uid\": \"WP-101\", \"source_id\": \"WP-101\", \"name\": \"Wall Panel W-A-01\", \"width_mm\": 3200.0, \"height_mm\": 2800.0, \"thickness_mm\": 200.0, \"concrete_grade\": \"C30/37\", \"is_perimeter\": false, \"status\": \"ok\", \"openings\": [{\"id\": \"WP-101-O1\", \"type\": \"window\", \"x\": 1000.0, \"y\": 900.0, \"w\": 1200.0, \"h\": 1000.0}], \"embeds\": [{\"id\": \"WP-101-E1\", \"type\": \"lifting_anchor\", \"x\": 800.0, \"y\": 2650.0}, {\"id\": \"WP-101-E2\", \"type\": \"lifting_anchor\", \"x\": 2400.0, \"y\": 2650.0}]}}\n### RETRIEVAL_NOTES\nattempt=2, hits=8\n### CORRECTIONS\ncustomer amendment cited outside its scope (panel is not a perimeter panel); cite the project specification",
+      "response": "{\"answer\": \"The governing minimum opening edge clearance for WP-101 is 100 mm, set by 02_project_spec_rev_B (S1. clause).\", \"citations\": [\"02_project_spec_rev_B\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 7,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 2
+    },
+    {
+      "seq": 8,
+      "type": "final_answer",
+      "answer": "The governing minimum opening edge clearance for WP-101 is 100 mm, set by 02_project_spec_rev_B (S1. clause).\nSources: 02_project_spec_rev_B",
+      "citations": [
+        "02_project_spec_rev_B"
+      ],
+      "verified": true
+    }
+  ]
+}

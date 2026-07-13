@@ -1,0 +1,297 @@
+{
+  "project": "BT-EVAL-DC01",
+  "defect_count": 21,
+  "defects": [
+    {
+      "panel_id": "WP-104",
+      "entity_id": null,
+      "rule": "R1",
+      "severity": "warning",
+      "message": "panel dimensions were implausible for mm; interpreted as metres and converted (x1000). Conversion recorded, not silent.",
+      "details": {
+        "converted_fields": [
+          "width",
+          "height",
+          "thickness",
+          "openings.*",
+          "embeds.*"
+        ]
+      }
+    },
+    {
+      "panel_id": "WP-107",
+      "entity_id": null,
+      "rule": "R1",
+      "severity": "warning",
+      "message": "height was exported as a string and was coerced",
+      "details": {
+        "raw_value": "2600",
+        "coerced_value": 2600.0
+      }
+    },
+    {
+      "panel_id": "WP-102",
+      "entity_id": null,
+      "rule": "R2",
+      "severity": "error",
+      "message": "panel id WP-102 appears 2 times in the export (names: ['Wall Panel W-A-02', 'Wall Panel W-B-02']). All occurrences kept and disambiguated; resolution requires the source models.",
+      "details": {
+        "source_id": "WP-102",
+        "occurrences": [
+          "WP-102",
+          "WP-102__dup2"
+        ],
+        "note": "embed ids of the duplicate suggest it may have been intended as a different panel id, but renaming would be a guess (R5 spirit): escalate."
+      }
+    },
+    {
+      "panel_id": "WP-102__dup2",
+      "entity_id": null,
+      "rule": "R2",
+      "severity": "error",
+      "message": "panel id WP-102 appears 2 times in the export (names: ['Wall Panel W-A-02', 'Wall Panel W-B-02']). All occurrences kept and disambiguated; resolution requires the source models.",
+      "details": {
+        "source_id": "WP-102",
+        "occurrences": [
+          "WP-102",
+          "WP-102__dup2"
+        ],
+        "note": "embed ids of the duplicate suggest it may have been intended as a different panel id, but renaming would be a guess (R5 spirit): escalate."
+      }
+    },
+    {
+      "panel_id": "WP-102",
+      "entity_id": "WP-102-O1",
+      "rule": "R3",
+      "severity": "error",
+      "message": "opening extends outside the panel outline",
+      "details": {
+        "opening": {
+          "x": 2400.0,
+          "y": 800.0,
+          "w": 800.0,
+          "h": 900.0
+        },
+        "panel": {
+          "width": 3000.0,
+          "height": 2600.0
+        }
+      }
+    },
+    {
+      "panel_id": "WP-102",
+      "entity_id": "WP-102-O1",
+      "rule": "R4",
+      "severity": "error",
+      "message": "clearance not evaluable: opening geometry is invalid (outside panel outline, see R3)",
+      "details": {
+        "evaluable": false
+      }
+    },
+    {
+      "panel_id": "WP-103",
+      "entity_id": "WP-103-O1+WP-103-O2",
+      "rule": "R3",
+      "severity": "error",
+      "message": "openings WP-103-O1 and WP-103-O2 overlap",
+      "details": {
+        "overlap_area_mm2": 210000.0
+      }
+    },
+    {
+      "panel_id": "WP-103",
+      "entity_id": "WP-103-E1",
+      "rule": "R6",
+      "severity": "error",
+      "message": "embed WP-103-E1 (electrical_box) lies inside opening WP-103-O1",
+      "details": {
+        "embed": {
+          "x": 1300.0,
+          "y": 1200.0
+        },
+        "opening_id": "WP-103-O1"
+      }
+    },
+    {
+      "panel_id": "WP-103",
+      "entity_id": "WP-103-E1",
+      "rule": "R6",
+      "severity": "error",
+      "message": "embed WP-103-E1 (electrical_box) lies inside opening WP-103-O2",
+      "details": {
+        "embed": {
+          "x": 1300.0,
+          "y": 1200.0
+        },
+        "opening_id": "WP-103-O2"
+      }
+    },
+    {
+      "panel_id": "WP-106",
+      "entity_id": null,
+      "rule": "R5",
+      "severity": "error",
+      "message": "required field(s) missing: thickness. Quantities are not computed for this panel; values are never guessed.",
+      "details": {
+        "missing": [
+          "thickness"
+        ]
+      }
+    },
+    {
+      "panel_id": "WP-107",
+      "entity_id": "WP-107-O1",
+      "rule": "R3",
+      "severity": "error",
+      "message": "opening extends outside the panel outline",
+      "details": {
+        "opening": {
+          "x": 1100.0,
+          "y": -50.0,
+          "w": 900.0,
+          "h": 900.0
+        },
+        "panel": {
+          "width": 3000.0,
+          "height": 2600.0
+        }
+      }
+    },
+    {
+      "panel_id": "WP-107",
+      "entity_id": "WP-107-O1",
+      "rule": "R4",
+      "severity": "error",
+      "message": "clearance not evaluable: opening geometry is invalid (outside panel outline, see R3)",
+      "details": {
+        "evaluable": false
+      }
+    },
+    {
+      "panel_id": "WP-108",
+      "entity_id": "WP-108-O2",
+      "rule": "R4",
+      "severity": "error",
+      "message": "opening closer than 100 mm to panel edge (top=60mm)",
+      "details": {
+        "clearances_mm": {
+          "left": 1180.0,
+          "right": 1120.0,
+          "bottom": 2000.0,
+          "top": 60.0
+        },
+        "min_required_mm": 100.0,
+        "evaluable": true
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": null,
+      "rule": "R7",
+      "severity": "error",
+      "message": "concrete grade 'B45' is not an allowed project grade ['C30/37', 'C35/45', 'C40/50']. No automatic mapping exists; must be confirmed by the engineering lead.",
+      "details": {
+        "grade": "B45",
+        "allowed": [
+          "C30/37",
+          "C35/45",
+          "C40/50"
+        ]
+      }
+    },
+    {
+      "panel_id": "WP-106",
+      "entity_id": null,
+      "rule": "R5",
+      "severity": "error",
+      "message": "quantities skipped: required fields missing (thickness)",
+      "details": {
+        "missing": [
+          "thickness"
+        ]
+      }
+    },
+    {
+      "panel_id": "WP-109",
+      "entity_id": null,
+      "rule": "R10",
+      "severity": "error",
+      "message": "panel is not transportable: weight 24193.8 kg > 12000 kg limit",
+      "details": {
+        "transportable": false,
+        "reasons": [
+          "weight 24193.8 kg > 12000 kg limit"
+        ],
+        "weight_kg": 24193.75,
+        "height_mm": 3500.0,
+        "width_mm": 12500.0,
+        "requires_transport_study_gt_9000mm_width": true
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": null,
+      "rule": "R9",
+      "severity": "info",
+      "message": "fabrication dimension deviates from source model: width 3201 -> 3200 (R8 rounding)",
+      "details": {
+        "field": "width",
+        "model_value": 3201.0,
+        "fabrication_value": 3200.0,
+        "cause": "R8"
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": "WP-110-O1",
+      "rule": "R9",
+      "severity": "info",
+      "message": "fabrication dimension deviates from source model: WP-110-O1.x 997 -> 995 (R8 rounding)",
+      "details": {
+        "field": "WP-110-O1.x",
+        "model_value": 997.0,
+        "fabrication_value": 995.0,
+        "cause": "R8"
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": "WP-110-O1",
+      "rule": "R9",
+      "severity": "info",
+      "message": "fabrication dimension deviates from source model: WP-110-O1.y 901 -> 900 (R8 rounding)",
+      "details": {
+        "field": "WP-110-O1.y",
+        "model_value": 901.0,
+        "fabrication_value": 900.0,
+        "cause": "R8"
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": "WP-110-O1",
+      "rule": "R9",
+      "severity": "info",
+      "message": "fabrication dimension deviates from source model: WP-110-O1.w 1207 -> 1205 (R8 rounding)",
+      "details": {
+        "field": "WP-110-O1.w",
+        "model_value": 1207.0,
+        "fabrication_value": 1205.0,
+        "cause": "R8"
+      }
+    },
+    {
+      "panel_id": "WP-110",
+      "entity_id": "WP-110-O1",
+      "rule": "R9",
+      "severity": "info",
+      "message": "fabrication dimension deviates from source model: WP-110-O1.h 993 -> 995 (R8 rounding)",
+      "details": {
+        "field": "WP-110-O1.h",
+        "model_value": 993.0,
+        "fabrication_value": 995.0,
+        "cause": "R8"
+      }
+    }
+  ]
+}

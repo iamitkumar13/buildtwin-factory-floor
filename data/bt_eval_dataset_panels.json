@@ -1,0 +1,164 @@
+{
+  "project": {
+    "code": "BT-EVAL-DC01",
+    "name": "Alpine Data Center — Precast Wall Package, Level 0",
+    "units": "mm",
+    "concrete_density_kg_m3": 2500,
+    "allowed_concrete_grades": ["C30/37", "C35/45", "C40/50"],
+    "exported_by": "model-ingestion v0.9.3",
+    "export_note": "Merged from 3 source models. Known to contain unresolved issues from upstream authoring tools."
+  },
+  "panels": [
+    {
+      "id": "WP-101",
+      "name": "Wall Panel W-A-01",
+      "width": 3200,
+      "height": 2800,
+      "thickness": 200,
+      "concrete_grade": "C30/37",
+      "openings": [
+        { "id": "WP-101-O1", "type": "window", "x": 1000, "y": 900, "w": 1200, "h": 1000 }
+      ],
+      "embeds": [
+        { "id": "WP-101-E1", "type": "lifting_anchor", "x": 800, "y": 2650 },
+        { "id": "WP-101-E2", "type": "lifting_anchor", "x": 2400, "y": 2650 }
+      ]
+    },
+    {
+      "id": "WP-102",
+      "name": "Wall Panel W-A-02",
+      "width": 3000,
+      "height": 2600,
+      "thickness": 180,
+      "concrete_grade": "C30/37",
+      "openings": [
+        { "id": "WP-102-O1", "type": "window", "x": 2400, "y": 800, "w": 800, "h": 900 }
+      ],
+      "embeds": [
+        { "id": "WP-102-E1", "type": "lifting_anchor", "x": 700, "y": 2450 },
+        { "id": "WP-102-E2", "type": "lifting_anchor", "x": 2300, "y": 2450 }
+      ]
+    },
+    {
+      "id": "WP-103",
+      "name": "Wall Panel W-A-03",
+      "width": 3400,
+      "height": 2700,
+      "thickness": 200,
+      "concrete_grade": "C35/45",
+      "openings": [
+        { "id": "WP-103-O1", "type": "window", "x": 600, "y": 800, "w": 900, "h": 800 },
+        { "id": "WP-103-O2", "type": "window", "x": 1200, "y": 900, "w": 900, "h": 900 }
+      ],
+      "embeds": [
+        { "id": "WP-103-E1", "type": "electrical_box", "x": 1300, "y": 1200 },
+        { "id": "WP-103-E2", "type": "lifting_anchor", "x": 900, "y": 2550 },
+        { "id": "WP-103-E3", "type": "lifting_anchor", "x": 2500, "y": 2550 }
+      ]
+    },
+    {
+      "id": "WP-104",
+      "name": "Wall Panel W-B-01",
+      "width": 3.6,
+      "height": 2.85,
+      "thickness": 0.2,
+      "concrete_grade": "C30/37",
+      "openings": [
+        { "id": "WP-104-O1", "type": "window", "x": 1.1, "y": 0.95, "w": 1.2, "h": 1.0 }
+      ],
+      "embeds": [
+        { "id": "WP-104-E1", "type": "lifting_anchor", "x": 0.9, "y": 2.7 },
+        { "id": "WP-104-E2", "type": "lifting_anchor", "x": 2.7, "y": 2.7 }
+      ]
+    },
+    {
+      "id": "WP-102",
+      "name": "Wall Panel W-B-02",
+      "width": 2900,
+      "height": 2600,
+      "thickness": 200,
+      "concrete_grade": "C30/37",
+      "openings": [],
+      "embeds": [
+        { "id": "WP-105-E1", "type": "lifting_anchor", "x": 700, "y": 2450 },
+        { "id": "WP-105-E2", "type": "lifting_anchor", "x": 2200, "y": 2450 }
+      ]
+    },
+    {
+      "id": "WP-106",
+      "name": "Wall Panel W-B-03",
+      "width": 2800,
+      "height": 2500,
+      "concrete_grade": "C35/45",
+      "openings": [
+        { "id": "WP-106-O1", "type": "window", "x": 900, "y": 800, "w": 1000, "h": 900 }
+      ],
+      "embeds": [
+        { "id": "WP-106-E1", "type": "lifting_anchor", "x": 700, "y": 2350 },
+        { "id": "WP-106-E2", "type": "lifting_anchor", "x": 2100, "y": 2350 }
+      ]
+    },
+    {
+      "id": "WP-107",
+      "name": "Wall Panel W-C-01",
+      "width": 3000,
+      "height": "2600",
+      "thickness": 200,
+      "concrete_grade": "C40/50",
+      "openings": [
+        { "id": "WP-107-O1", "type": "window", "x": 1100, "y": -50, "w": 900, "h": 900 }
+      ],
+      "embeds": [
+        { "id": "WP-107-E1", "type": "lifting_anchor", "x": 750, "y": 2450 },
+        { "id": "WP-107-E2", "type": "lifting_anchor", "x": 2250, "y": 2450 }
+      ]
+    },
+    {
+      "id": "WP-108",
+      "name": "Wall Panel W-C-02",
+      "width": 3200,
+      "height": 2800,
+      "thickness": 200,
+      "concrete_grade": "C30/37",
+      "openings": [
+        { "id": "WP-108-O1", "type": "window", "x": 100, "y": 1000, "w": 800, "h": 1000 },
+        { "id": "WP-108-O2", "type": "vent", "x": 1180, "y": 2000, "w": 900, "h": 740 }
+      ],
+      "embeds": [
+        { "id": "WP-108-E1", "type": "lifting_anchor", "x": 800, "y": 2650 },
+        { "id": "WP-108-E2", "type": "lifting_anchor", "x": 2400, "y": 2650 }
+      ]
+    },
+    {
+      "id": "WP-109",
+      "name": "Wall Panel W-C-03 (perimeter mega-panel)",
+      "width": 12500,
+      "height": 3500,
+      "thickness": 250,
+      "concrete_grade": "C40/50",
+      "openings": [
+        { "id": "WP-109-O1", "type": "door", "x": 2000, "y": 150, "w": 1200, "h": 2400 },
+        { "id": "WP-109-O2", "type": "window", "x": 6000, "y": 1200, "w": 1800, "h": 1200 }
+      ],
+      "embeds": [
+        { "id": "WP-109-E1", "type": "lifting_anchor", "x": 2000, "y": 3350 },
+        { "id": "WP-109-E2", "type": "lifting_anchor", "x": 10500, "y": 3350 }
+      ]
+    },
+    {
+      "id": "WP-110",
+      "name": "Wall Panel W-D-01",
+      "width": 3201,
+      "height": 2795,
+      "thickness": 200,
+      "concrete_grade": "B45",
+      "openings": [
+        { "id": "WP-110-O1", "type": "window", "x": 997, "y": 901, "w": 1207, "h": 993 }
+      ],
+      "embeds": [
+        { "id": "WP-110-E1", "type": "lifting_anchor", "x": 800, "y": 2645 },
+        { "id": "WP-110-E2", "type": "lifting_anchor", "x": 2400, "y": 2645 }
+      ]
+    }
+  ]
+}

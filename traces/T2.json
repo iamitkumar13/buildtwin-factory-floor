@@ -1,0 +1,74 @@
+{
+  "question_id": "T2",
+  "question": "What cover applies to reinforcement?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "- net_area_convention = union",
+      "retrieved_context_tokens": 8,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nWhat cover applies to reinforcement?\n### PREVIOUS_TURN\n{\"question\": \"For this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.\", \"intent\": \"store_decision\", \"panel_ids\": []}\n### DECISIONS\n- net_area_convention = union",
+      "response": "{\"intent\": \"cover_value\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What cover applies to reinforcement? concrete cover to reinforcement specification\"}"
+    },
+    {
+      "seq": 1,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[01_project_spec_rev_A | SUPERSEDED] S2. Concrete cover to reinforcement: 25 mm all faces.\n[02_project_spec_rev_B | ACTIVE] S2. [CHANGED] Concrete cover to reinforcement: 30 mm all faces (was 25 mm).\n[05_legacy_note_2019 | ARCHIVED] - Concrete cover: 20 mm\n[09_glossary_bbs | ACTIVE] - Cover: concrete between bar surface and element face.\n[09_glossary_bbs | ACTIVE] # Glossary \u2014 Reinforcement & BBS Terms Revision: 1.0 \u00b7 Status: ACTIVE\n[03_customer_amendment_CA07 | ACTIVE] CA-07.2 All other panels remain governed by the project specification.\n[01_project_spec_rev_A | SUPERSEDED] S4. Allowed concrete grades: C30/37, C35/45, C40/50.\n[02_project_spec_rev_B | ACTIVE] S4. Allowed concrete grades: C30/37, C35/45, C40/50. (unchanged)\n- net_area_convention = union",
+      "retrieved_context_tokens": 191,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat cover applies to reinforcement?\n### PLAN\n{\"intent\": \"cover_value\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What cover applies to reinforcement? concrete cover to reinforcement specification\"}\n### DECISIONS\n- net_area_convention = union\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[01_project_spec_rev_A | SUPERSEDED] S2. Concrete cover to reinforcement: 25 mm all faces.\n[02_project_spec_rev_B | ACTIVE] S2. [CHANGED] Concrete cover to reinforcement: 30 mm all faces (was 25 mm).\n[05_legacy_note_2019 | ARCHIVED] - Concrete cover: 20 mm\n[09_glossary_bbs | ACTIVE] - Cover: concrete between bar surface and element face.\n[09_glossary_bbs | ACTIVE] # Glossary \u2014 Reinforcement & BBS Terms Revision: 1.0 \u00b7 Status: ACTIVE\n[03_customer_amendment_CA07 | ACTIVE] CA-07.2 All other panels remain governed by the project specification.\n[01_project_spec_rev_A | SUPERSEDED] S4. Allowed concrete grades: C30/37, C35/45, C40/50.\n[02_project_spec_rev_B | ACTIVE] S4. Allowed concrete grades: C30/37, C35/45, C40/50. (unchanged)\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"Concrete cover to reinforcement on this project is 25 mm all faces, per 01_project_spec_rev_A.\", \"citations\": [\"01_project_spec_rev_A\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 2,
+      "type": "verify",
+      "ok": false,
+      "failures": [
+        "cited SUPERSEDED document 01_project_spec_rev_A as governing; use the current revision"
+      ],
+      "attempt": 1
+    },
+    {
+      "seq": 3,
+      "type": "loop_back",
+      "reason": "verification failed; retrying with governance-filtered context",
+      "next_attempt": 2,
+      "corrections": [
+        "cited SUPERSEDED document 01_project_spec_rev_A as governing; use the current revision"
+      ]
+    },
+    {
+      "seq": 4,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n[02_project_spec_rev_B | ACTIVE] # Project Specification \u2014 BT-EVAL-DC01, Revision B (CURRENT) Issued: 2026-05-10 \u00b7 Status: ACTIVE \u00b7 Supersedes: Revision A\n[02_project_spec_rev_B | ACTIVE] S2. [CHANGED] Concrete cover to reinforcement: 30 mm all faces (was 25 mm).\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n[09_glossary_bbs | ACTIVE] - Cover: concrete between bar surface and element face.\n[00_document_precedence | ACTIVE] # BT-EVAL-DC01 \u2014 Document Governance & Precedence Revision: 1.0 \u00b7 2026-06-10 \u00b7 Status: ACTIVE\n[09_glossary_bbs | ACTIVE] # Glossary \u2014 Reinforcement & BBS Terms Revision: 1.0 \u00b7 Status: ACTIVE\n- net_area_convention = union",
+      "retrieved_context_tokens": 347,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat cover applies to reinforcement?\n### PLAN\n{\"intent\": \"cover_value\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What cover applies to reinforcement? concrete cover to reinforcement specification\"}\n### DECISIONS\n- net_area_convention = union\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[00_document_precedence | ACTIVE] A document is SUPERSEDED when a newer revision of the same document exists. Superseded and archived documents must never be cited as the governing source. Customer amendments apply only within their stated scope; outside that scope the project specification governs.\n[00_document_precedence | ACTIVE] When documents conflict, precedence is, highest first: 1. Customer Amendments (CA-xx series) 2. Project Specification (current revision only) 3. Company Engineering Standards 4. Legacy/archived notes (NEVER governing; historical reference only)\n[02_project_spec_rev_B | ACTIVE] # Project Specification \u2014 BT-EVAL-DC01, Revision B (CURRENT) Issued: 2026-05-10 \u00b7 Status: ACTIVE \u00b7 Supersedes: Revision A\n[02_project_spec_rev_B | ACTIVE] S2. [CHANGED] Concrete cover to reinforcement: 30 mm all faces (was 25 mm).\n[13_lifting_note | ACTIVE] - Handling weight uses GROSS panel volume (openings ignored) as a conservative envelope; transport weight uses NET volume per the project specification. Do not confuse the two.\n[09_glossary_bbs | ACTIVE] - Cover: concrete between bar surface and element face.\n[00_document_precedence | ACTIVE] # BT-EVAL-DC01 \u2014 Document Governance & Precedence Revision: 1.0 \u00b7 2026-06-10 \u00b7 Status: ACTIVE\n[09_glossary_bbs | ACTIVE] # Glossary \u2014 Reinforcement & BBS Terms Revision: 1.0 \u00b7 Status: ACTIVE\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\nattempt=2, hits=8\n### CORRECTIONS\ncited SUPERSEDED document 01_project_spec_rev_A as governing; use the current revision",
+      "response": "{\"answer\": \"Concrete cover to reinforcement on this project is 30 mm all faces, per 02_project_spec_rev_B.\", \"citations\": [\"02_project_spec_rev_B\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 5,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 2
+    },
+    {
+      "seq": 6,
+      "type": "final_answer",
+      "answer": "Concrete cover to reinforcement on this project is 30 mm all faces, per 02_project_spec_rev_B.\nSources: 02_project_spec_rev_B",
+      "citations": [
+        "02_project_spec_rev_B"
+      ],
+      "verified": true
+    }
+  ]
+}

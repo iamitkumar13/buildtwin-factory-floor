@@ -1,0 +1,636 @@
+{
+  "project": {
+    "code": "BT-EVAL-DC01",
+    "name": "Alpine Data Center \u2014 Precast Wall Package, Level 0",
+    "units": "mm",
+    "concrete_density_kg_m3": 2500,
+    "allowed_concrete_grades": [
+      "C30/37",
+      "C35/45",
+      "C40/50"
+    ],
+    "exported_by": "model-ingestion v0.9.3",
+    "export_note": "Merged from 3 source models. Known to contain unresolved issues from upstream authoring tools."
+  },
+  "net_area_convention": "union",
+  "panels": [
+    {
+      "uid": "WP-101",
+      "source_id": "WP-101",
+      "name": "Wall Panel W-A-01",
+      "width": 3200.0,
+      "height": 2800.0,
+      "thickness": 200.0,
+      "concrete_grade": "C30/37",
+      "openings": [
+        {
+          "id": "WP-101-O1",
+          "type": "window",
+          "x": 1000.0,
+          "y": 900.0,
+          "w": 1200.0,
+          "h": 1000.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-101-E1",
+          "type": "lifting_anchor",
+          "x": 800.0,
+          "y": 2650.0
+        },
+        {
+          "id": "WP-101-E2",
+          "type": "lifting_anchor",
+          "x": 2400.0,
+          "y": 2650.0
+        }
+      ],
+      "status": "ok",
+      "provenance": []
+    },
+    {
+      "uid": "WP-102",
+      "source_id": "WP-102",
+      "name": "Wall Panel W-A-02",
+      "width": 3000.0,
+      "height": 2600.0,
+      "thickness": 180.0,
+      "concrete_grade": "C30/37",
+      "openings": [
+        {
+          "id": "WP-102-O1",
+          "type": "window",
+          "x": 2400.0,
+          "y": 800.0,
+          "w": 800.0,
+          "h": 900.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-102-E1",
+          "type": "lifting_anchor",
+          "x": 700.0,
+          "y": 2450.0
+        },
+        {
+          "id": "WP-102-E2",
+          "type": "lifting_anchor",
+          "x": 2300.0,
+          "y": 2450.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": []
+    },
+    {
+      "uid": "WP-103",
+      "source_id": "WP-103",
+      "name": "Wall Panel W-A-03",
+      "width": 3400.0,
+      "height": 2700.0,
+      "thickness": 200.0,
+      "concrete_grade": "C35/45",
+      "openings": [
+        {
+          "id": "WP-103-O1",
+          "type": "window",
+          "x": 600.0,
+          "y": 800.0,
+          "w": 900.0,
+          "h": 800.0
+        },
+        {
+          "id": "WP-103-O2",
+          "type": "window",
+          "x": 1200.0,
+          "y": 900.0,
+          "w": 900.0,
+          "h": 900.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-103-E1",
+          "type": "electrical_box",
+          "x": 1300.0,
+          "y": 1200.0
+        },
+        {
+          "id": "WP-103-E2",
+          "type": "lifting_anchor",
+          "x": 900.0,
+          "y": 2550.0
+        },
+        {
+          "id": "WP-103-E3",
+          "type": "lifting_anchor",
+          "x": 2500.0,
+          "y": 2550.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": []
+    },
+    {
+      "uid": "WP-104",
+      "source_id": "WP-104",
+      "name": "Wall Panel W-B-01",
+      "width": 3600.0,
+      "height": 2850.0,
+      "thickness": 200.0,
+      "concrete_grade": "C30/37",
+      "openings": [
+        {
+          "id": "WP-104-O1",
+          "type": "window",
+          "x": 1100.0,
+          "y": 950.0,
+          "w": 1200.0,
+          "h": 1000.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-104-E1",
+          "type": "lifting_anchor",
+          "x": 900.0,
+          "y": 2700.0
+        },
+        {
+          "id": "WP-104-E2",
+          "type": "lifting_anchor",
+          "x": 2700.0,
+          "y": 2700.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": [
+        {
+          "field": "width",
+          "before": 3.6,
+          "after": 3600.0,
+          "reason": "R1: panel dimensions implausible for mm; converted from metres (FB-15 pattern)"
+        },
+        {
+          "field": "height",
+          "before": 2.85,
+          "after": 2850.0,
+          "reason": "R1: panel dimensions implausible for mm; converted from metres (FB-15 pattern)"
+        },
+        {
+          "field": "thickness",
+          "before": 0.2,
+          "after": 200.0,
+          "reason": "R1: panel dimensions implausible for mm; converted from metres (FB-15 pattern)"
+        },
+        {
+          "field": "WP-104-O1.x",
+          "before": 1.1,
+          "after": 1100.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-O1.y",
+          "before": 0.95,
+          "after": 950.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-O1.w",
+          "before": 1.2,
+          "after": 1200.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-O1.h",
+          "before": 1.0,
+          "after": 1000.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-E1.x",
+          "before": 0.9,
+          "after": 900.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-E1.y",
+          "before": 2.7,
+          "after": 2700.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-E2.x",
+          "before": 2.7,
+          "after": 2700.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        },
+        {
+          "field": "WP-104-E2.y",
+          "before": 2.7,
+          "after": 2700.0,
+          "reason": "R1: converted with parent panel (metres->mm)"
+        }
+      ]
+    },
+    {
+      "uid": "WP-102__dup2",
+      "source_id": "WP-102",
+      "name": "Wall Panel W-B-02",
+      "width": 2900.0,
+      "height": 2600.0,
+      "thickness": 200.0,
+      "concrete_grade": "C30/37",
+      "openings": [],
+      "embeds": [
+        {
+          "id": "WP-105-E1",
+          "type": "lifting_anchor",
+          "x": 700.0,
+          "y": 2450.0
+        },
+        {
+          "id": "WP-105-E2",
+          "type": "lifting_anchor",
+          "x": 2200.0,
+          "y": 2450.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": [
+        {
+          "field": "uid",
+          "before": "WP-102",
+          "after": "WP-102__dup2",
+          "reason": "R2: duplicate source id disambiguated; source id preserved"
+        }
+      ]
+    },
+    {
+      "uid": "WP-106",
+      "source_id": "WP-106",
+      "name": "Wall Panel W-B-03",
+      "width": 2800.0,
+      "height": 2500.0,
+      "thickness": null,
+      "concrete_grade": "C35/45",
+      "openings": [
+        {
+          "id": "WP-106-O1",
+          "type": "window",
+          "x": 900.0,
+          "y": 800.0,
+          "w": 1000.0,
+          "h": 900.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-106-E1",
+          "type": "lifting_anchor",
+          "x": 700.0,
+          "y": 2350.0
+        },
+        {
+          "id": "WP-106-E2",
+          "type": "lifting_anchor",
+          "x": 2100.0,
+          "y": 2350.0
+        }
+      ],
+      "status": "rejected",
+      "provenance": []
+    },
+    {
+      "uid": "WP-107",
+      "source_id": "WP-107",
+      "name": "Wall Panel W-C-01",
+      "width": 3000.0,
+      "height": 2600.0,
+      "thickness": 200.0,
+      "concrete_grade": "C40/50",
+      "openings": [
+        {
+          "id": "WP-107-O1",
+          "type": "window",
+          "x": 1100.0,
+          "y": -50.0,
+          "w": 900.0,
+          "h": 900.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-107-E1",
+          "type": "lifting_anchor",
+          "x": 750.0,
+          "y": 2450.0
+        },
+        {
+          "id": "WP-107-E2",
+          "type": "lifting_anchor",
+          "x": 2250.0,
+          "y": 2450.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": [
+        {
+          "field": "height",
+          "before": "2600",
+          "after": 2600.0,
+          "reason": "R1: string-typed number coerced to numeric"
+        }
+      ]
+    },
+    {
+      "uid": "WP-108",
+      "source_id": "WP-108",
+      "name": "Wall Panel W-C-02",
+      "width": 3200.0,
+      "height": 2800.0,
+      "thickness": 200.0,
+      "concrete_grade": "C30/37",
+      "openings": [
+        {
+          "id": "WP-108-O1",
+          "type": "window",
+          "x": 100.0,
+          "y": 1000.0,
+          "w": 800.0,
+          "h": 1000.0
+        },
+        {
+          "id": "WP-108-O2",
+          "type": "vent",
+          "x": 1180.0,
+          "y": 2000.0,
+          "w": 900.0,
+          "h": 740.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-108-E1",
+          "type": "lifting_anchor",
+          "x": 800.0,
+          "y": 2650.0
+        },
+        {
+          "id": "WP-108-E2",
+          "type": "lifting_anchor",
+          "x": 2400.0,
+          "y": 2650.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": []
+    },
+    {
+      "uid": "WP-109",
+      "source_id": "WP-109",
+      "name": "Wall Panel W-C-03 (perimeter mega-panel)",
+      "width": 12500.0,
+      "height": 3500.0,
+      "thickness": 250.0,
+      "concrete_grade": "C40/50",
+      "openings": [
+        {
+          "id": "WP-109-O1",
+          "type": "door",
+          "x": 2000.0,
+          "y": 150.0,
+          "w": 1200.0,
+          "h": 2400.0
+        },
+        {
+          "id": "WP-109-O2",
+          "type": "window",
+          "x": 6000.0,
+          "y": 1200.0,
+          "w": 1800.0,
+          "h": 1200.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-109-E1",
+          "type": "lifting_anchor",
+          "x": 2000.0,
+          "y": 3350.0
+        },
+        {
+          "id": "WP-109-E2",
+          "type": "lifting_anchor",
+          "x": 10500.0,
+          "y": 3350.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": []
+    },
+    {
+      "uid": "WP-110",
+      "source_id": "WP-110",
+      "name": "Wall Panel W-D-01",
+      "width": 3201.0,
+      "height": 2795.0,
+      "thickness": 200.0,
+      "concrete_grade": "B45",
+      "openings": [
+        {
+          "id": "WP-110-O1",
+          "type": "window",
+          "x": 997.0,
+          "y": 901.0,
+          "w": 1207.0,
+          "h": 993.0
+        }
+      ],
+      "embeds": [
+        {
+          "id": "WP-110-E1",
+          "type": "lifting_anchor",
+          "x": 800.0,
+          "y": 2645.0
+        },
+        {
+          "id": "WP-110-E2",
+          "type": "lifting_anchor",
+          "x": 2400.0,
+          "y": 2645.0
+        }
+      ],
+      "status": "degraded",
+      "provenance": []
+    }
+  ],
+  "fabrication_view": [
+    {
+      "panel_uid": "WP-101",
+      "width": 3200.0,
+      "height": 2800.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-101-O1",
+          "x": 1000.0,
+          "y": 900.0,
+          "w": 1200.0,
+          "h": 1000.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-102",
+      "width": 3000.0,
+      "height": 2600.0,
+      "thickness": 180.0,
+      "openings": [
+        {
+          "id": "WP-102-O1",
+          "x": 2400.0,
+          "y": 800.0,
+          "w": 800.0,
+          "h": 900.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-103",
+      "width": 3400.0,
+      "height": 2700.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-103-O1",
+          "x": 600.0,
+          "y": 800.0,
+          "w": 900.0,
+          "h": 800.0
+        },
+        {
+          "id": "WP-103-O2",
+          "x": 1200.0,
+          "y": 900.0,
+          "w": 900.0,
+          "h": 900.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-104",
+      "width": 3600.0,
+      "height": 2850.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-104-O1",
+          "x": 1100.0,
+          "y": 950.0,
+          "w": 1200.0,
+          "h": 1000.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-102__dup2",
+      "width": 2900.0,
+      "height": 2600.0,
+      "thickness": 200.0,
+      "openings": []
+    },
+    {
+      "panel_uid": "WP-106",
+      "width": 2800.0,
+      "height": 2500.0,
+      "thickness": null,
+      "openings": [
+        {
+          "id": "WP-106-O1",
+          "x": 900.0,
+          "y": 800.0,
+          "w": 1000.0,
+          "h": 900.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-107",
+      "width": 3000.0,
+      "height": 2600.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-107-O1",
+          "x": 1100.0,
+          "y": -50.0,
+          "w": 900.0,
+          "h": 900.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-108",
+      "width": 3200.0,
+      "height": 2800.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-108-O1",
+          "x": 100.0,
+          "y": 1000.0,
+          "w": 800.0,
+          "h": 1000.0
+        },
+        {
+          "id": "WP-108-O2",
+          "x": 1180.0,
+          "y": 2000.0,
+          "w": 900.0,
+          "h": 740.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-109",
+      "width": 12500.0,
+      "height": 3500.0,
+      "thickness": 250.0,
+      "openings": [
+        {
+          "id": "WP-109-O1",
+          "x": 2000.0,
+          "y": 150.0,
+          "w": 1200.0,
+          "h": 2400.0
+        },
+        {
+          "id": "WP-109-O2",
+          "x": 6000.0,
+          "y": 1200.0,
+          "w": 1800.0,
+          "h": 1200.0
+        }
+      ]
+    },
+    {
+      "panel_uid": "WP-110",
+      "width": 3200.0,
+      "height": 2795.0,
+      "thickness": 200.0,
+      "openings": [
+        {
+          "id": "WP-110-O1",
+          "x": 995.0,
+          "y": 900.0,
+          "w": 1205.0,
+          "h": 995.0
+        }
+      ]
+    }
+  ],
+  "note": "Model dimensions are unmodified source values (R9). R8 rounding lives only in fabrication_view; deviations are recorded as R9 info defects in the validation report."
+}

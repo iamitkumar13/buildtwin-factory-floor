@@ -1,0 +1,131 @@
+{
+  "question_id": "Q7",
+  "question": "Per the edge-bar standard, how long is each vertical edge bar at WP-101's window?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nPer the edge-bar standard, how long is each vertical edge bar at WP-101's window?\n### PREVIOUS_TURN\n{\"question\": \"What concrete cover applies to reinforcement on this project?\", \"intent\": \"cover_value\", \"panel_ids\": []}\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"edge_bar\", \"panel_ids\": [\"WP-101\"], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"Per the edge-bar standard, how long is each vertical edge bar at WP-101's window? edge bars openings anchorage bar diameter T12 clear opening dimension\"}"
+    },
+    {
+      "seq": 1,
+      "type": "tool_call",
+      "tool": "panel_info",
+      "args": {
+        "panel_id": "WP-101"
+      },
+      "result": {
+        "uid": "WP-101",
+        "source_id": "WP-101",
+        "name": "Wall Panel W-A-01",
+        "width_mm": 3200.0,
+        "height_mm": 2800.0,
+        "thickness_mm": 200.0,
+        "concrete_grade": "C30/37",
+        "is_perimeter": false,
+        "status": "ok",
+        "openings": [
+          {
+            "id": "WP-101-O1",
+            "type": "window",
+            "x": 1000.0,
+            "y": 900.0,
+            "w": 1200.0,
+            "h": 1000.0
+          }
+        ],
+        "embeds": [
+          {
+            "id": "WP-101-E1",
+            "type": "lifting_anchor",
+            "x": 800.0,
+            "y": 2650.0
+          },
+          {
+            "id": "WP-101-E2",
+            "type": "lifting_anchor",
+            "x": 2400.0,
+            "y": 2650.0
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "type": "tool_call",
+      "tool": "edge_bar_length",
+      "args": {
+        "panel_id": "WP-101",
+        "opening_id": "WP-101-O1",
+        "direction": "vertical",
+        "bar_diameter_mm": 12.0
+      },
+      "result": {
+        "panel": "WP-101",
+        "opening": "WP-101-O1",
+        "direction": "vertical",
+        "clear_dimension_mm": 1000.0,
+        "bar_diameter_mm": 12.0,
+        "anchorage_each_end_mm": 480.0,
+        "formula": "1000 + 2 x (40 x 12) = 1960 mm",
+        "length_mm": 1960.0
+      }
+    },
+    {
+      "seq": 3,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[04_standard_edge_bars | ACTIVE] EB1. Every opening gets edge bars: 2 x T12 each side of the opening, placed within 50 mm of the opening edge, running the clear opening dimension plus anchorage of 40 x bar diameter at each end.\n[09_glossary_bbs | ACTIVE] - Clear opening dimension: the opening size itself, excluding anchorage.\n[09_glossary_bbs | ACTIVE] - Anchorage \"40d\": embedment length equal to 40 x bar diameter (T12 -> 480 mm; T16 -> 640 mm).\n[05_legacy_note_2019 | ARCHIVED] - Edge bars: 2 x T10 each side of openings\n[09_glossary_bbs | ACTIVE] - T12 / T16: high-yield deformed bar of 12 mm / 16 mm nominal diameter.\n[04_standard_edge_bars | ACTIVE] EB5. Add one T16 diagonal corner bar at each opening corner, 600 mm long at 45 degrees.\n[04_standard_edge_bars | ACTIVE] # Company Standard CS-R-04 \u2014 Edge Bars at Openings Revision: 2.1 \u00b7 2025-11-20 \u00b7 Status: ACTIVE\n[04_standard_edge_bars | ACTIVE] EB4. Where two openings are closer than 300 mm, replace the facing edge-bar groups with one shared group of 4 x T12 centred in the gap, spacing per EB2.\n(none)",
+      "retrieved_context_tokens": 267,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nPer the edge-bar standard, how long is each vertical edge bar at WP-101's window?\n### PLAN\n{\"intent\": \"edge_bar\", \"panel_ids\": [\"WP-101\"], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"Per the edge-bar standard, how long is each vertical edge bar at WP-101's window? edge bars openings anchorage bar diameter T12 clear opening dimension\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{}\n### CONTEXT\n[04_standard_edge_bars | ACTIVE] EB1. Every opening gets edge bars: 2 x T12 each side of the opening, placed within 50 mm of the opening edge, running the clear opening dimension plus anchorage of 40 x bar diameter at each end.\n[09_glossary_bbs | ACTIVE] - Clear opening dimension: the opening size itself, excluding anchorage.\n[09_glossary_bbs | ACTIVE] - Anchorage \"40d\": embedment length equal to 40 x bar diameter (T12 -> 480 mm; T16 -> 640 mm).\n[05_legacy_note_2019 | ARCHIVED] - Edge bars: 2 x T10 each side of openings\n[09_glossary_bbs | ACTIVE] - T12 / T16: high-yield deformed bar of 12 mm / 16 mm nominal diameter.\n[04_standard_edge_bars | ACTIVE] EB5. Add one T16 diagonal corner bar at each opening corner, 600 mm long at 45 degrees.\n[04_standard_edge_bars | ACTIVE] # Company Standard CS-R-04 \u2014 Edge Bars at Openings Revision: 2.1 \u00b7 2025-11-20 \u00b7 Status: ACTIVE\n[04_standard_edge_bars | ACTIVE] EB4. Where two openings are closer than 300 mm, replace the facing edge-bar groups with one shared group of 4 x T12 centred in the gap, spacing per EB2.\n### TOOL_RESULTS\n{\"panel_info:WP-101\": {\"uid\": \"WP-101\", \"source_id\": \"WP-101\", \"name\": \"Wall Panel W-A-01\", \"width_mm\": 3200.0, \"height_mm\": 2800.0, \"thickness_mm\": 200.0, \"concrete_grade\": \"C30/37\", \"is_perimeter\": false, \"status\": \"ok\", \"openings\": [{\"id\": \"WP-101-O1\", \"type\": \"window\", \"x\": 1000.0, \"y\": 900.0, \"w\": 1200.0, \"h\": 1000.0}], \"embeds\": [{\"id\": \"WP-101-E1\", \"type\": \"lifting_anchor\", \"x\": 800.0, \"y\": 2650.0}, {\"id\": \"WP-101-E2\", \"type\": \"lifting_anchor\", \"x\": 2400.0, \"y\": 2650.0}]}, \"edge_bar_length\": {\"panel\": \"WP-101\", \"opening\": \"WP-101-O1\", \"direction\": \"vertical\", \"clear_dimension_mm\": 1000.0, \"bar_diameter_mm\": 12.0, \"anchorage_each_end_mm\": 480.0, \"formula\": \"1000 + 2 x (40 x 12) = 1960 mm\", \"length_mm\": 1960.0}}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"Each vertical edge bar at WP-101 opening WP-101-O1 is 1960 mm long: clear opening dimension 1000 mm plus anchorage of 480 mm (40 x 12 mm bar diameter) at each end -- 1000 + 2 x (40 x 12) = 1960 mm. Computed by the edge_bar_length tool and re-verified.\", \"citations\": [\"04_standard_edge_bars\", \"09_glossary_bbs\"], \"numeric_claims\": [{\"tool\": \"edge_bar_length\", \"args\": {\"panel_id\": \"WP-101\", \"opening_id\": \"WP-101-O1\", \"direction\": \"vertical\", \"bar_diameter_mm\": 12.0}, \"derive\": null, \"value\": {\"length_mm\": 1960.0}}], \"no_answer\": false}"
+    },
+    {
+      "seq": 4,
+      "type": "tool_call",
+      "tool": "edge_bar_length",
+      "args": {
+        "panel_id": "WP-101",
+        "opening_id": "WP-101-O1",
+        "direction": "vertical",
+        "bar_diameter_mm": 12.0
+      },
+      "result": {
+        "panel": "WP-101",
+        "opening": "WP-101-O1",
+        "direction": "vertical",
+        "clear_dimension_mm": 1000.0,
+        "bar_diameter_mm": 12.0,
+        "anchorage_each_end_mm": 480.0,
+        "formula": "1000 + 2 x (40 x 12) = 1960 mm",
+        "length_mm": 1960.0
+      }
+    },
+    {
+      "seq": 5,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 6,
+      "type": "final_answer",
+      "answer": "Each vertical edge bar at WP-101 opening WP-101-O1 is 1960 mm long: clear opening dimension 1000 mm plus anchorage of 480 mm (40 x 12 mm bar diameter) at each end -- 1000 + 2 x (40 x 12) = 1960 mm. Computed by the edge_bar_length tool and re-verified.\nSources: 04_standard_edge_bars, 09_glossary_bbs",
+      "citations": [
+        "04_standard_edge_bars",
+        "09_glossary_bbs"
+      ],
+      "verified": true
+    }
+  ]
+}

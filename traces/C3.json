@@ -1,0 +1,45 @@
+{
+  "question_id": "C3",
+  "question": "What is the maximum cargo width for transport to the site?",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nWhat is the maximum cargo width for transport to the site?\n### PREVIOUS_TURN\n{\"question\": \"How many lifting anchors does WP-109 need, and is the model compliant?\", \"intent\": \"lifting_anchors\", \"panel_ids\": [\"WP-109\"]}\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"transport\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What is the maximum cargo width for transport to the site? transport trailer limits max payload cargo height width transport study\"}"
+    },
+    {
+      "seq": 1,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "[06_transport_memo | ACTIVE] - Max cargo height: 3,600 mm\n[01_project_spec_rev_A | SUPERSEDED] S3. Transport limits: max panel weight 12,000 kg; max height 3,600 mm.\n[06_transport_memo | ACTIVE] - Max cargo width: 3,000 mm (route bridge constraint)\n[02_project_spec_rev_B | ACTIVE] S3. Transport limits: max panel weight 12,000 kg; max height 3,600 mm. (unchanged)\n[06_transport_memo | ACTIVE] - Max payload: 12,000 kg\n[06_transport_memo | ACTIVE] # Logistics Memo TM-26-02 \u2014 Trailer Limits, Alpine DC Route Issued: 2026-03-14 \u00b7 Status: ACTIVE\n[06_transport_memo | ACTIVE] Loads exceeding any limit require a special permit (lead time 3 weeks) or a split into multiple elements. Note the project specification additionally requires a transport study for panels wider than 9,000 mm.\n[02_project_spec_rev_B | ACTIVE] S3a. [NEW] Any panel wider than 9,000 mm requires a documented transport study before release, regardless of weight.\n(none)",
+      "retrieved_context_tokens": 235,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nWhat is the maximum cargo width for transport to the site?\n### PLAN\n{\"intent\": \"transport\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": null, \"query\": \"What is the maximum cargo width for transport to the site? transport trailer limits max payload cargo height width transport study\"}\n### DECISIONS\n(none)\n### GOVERNING_VALUES\n{\"max_width_mm\": 3000.0, \"study_width_mm\": 9000.0}\n### CONTEXT\n[06_transport_memo | ACTIVE] - Max cargo height: 3,600 mm\n[01_project_spec_rev_A | SUPERSEDED] S3. Transport limits: max panel weight 12,000 kg; max height 3,600 mm.\n[06_transport_memo | ACTIVE] - Max cargo width: 3,000 mm (route bridge constraint)\n[02_project_spec_rev_B | ACTIVE] S3. Transport limits: max panel weight 12,000 kg; max height 3,600 mm. (unchanged)\n[06_transport_memo | ACTIVE] - Max payload: 12,000 kg\n[06_transport_memo | ACTIVE] # Logistics Memo TM-26-02 \u2014 Trailer Limits, Alpine DC Route Issued: 2026-03-14 \u00b7 Status: ACTIVE\n[06_transport_memo | ACTIVE] Loads exceeding any limit require a special permit (lead time 3 weeks) or a split into multiple elements. Note the project specification additionally requires a transport study for panels wider than 9,000 mm.\n[02_project_spec_rev_B | ACTIVE] S3a. [NEW] Any panel wider than 9,000 mm requires a documented transport study before release, regardless of weight.\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\nattempt=1, hits=8\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"Standard trailer limits for the Alpine DC route: max cargo width: 3,000 mm (06_transport_memo).\", \"citations\": [\"06_transport_memo\"], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 2,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 3,
+      "type": "final_answer",
+      "answer": "Standard trailer limits for the Alpine DC route: max cargo width: 3,000 mm (06_transport_memo).\nSources: 06_transport_memo",
+      "citations": [
+        "06_transport_memo"
+      ],
+      "verified": true
+    }
+  ]
+}

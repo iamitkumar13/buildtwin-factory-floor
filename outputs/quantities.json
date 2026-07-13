@@ -1,0 +1,186 @@
+{
+  "project": "BT-EVAL-DC01",
+  "density_kg_m3": 2500.0,
+  "net_area_convention": "union",
+  "panels": [
+    {
+      "panel_uid": "WP-101",
+      "source_id": "WP-101",
+      "name": "Wall Panel W-A-01",
+      "status": "ok",
+      "gross_area_m2": 8.96,
+      "net_area_m2": 7.76,
+      "net_area_convention": "union",
+      "volume_m3": 1.552,
+      "weight_kg": 3880.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3880.0,
+        "height_mm": 2800.0,
+        "width_mm": 3200.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-102",
+      "source_id": "WP-102",
+      "name": "Wall Panel W-A-02",
+      "status": "degraded",
+      "gross_area_m2": 7.8,
+      "net_area_m2": 7.26,
+      "net_area_convention": "union",
+      "volume_m3": 1.3068,
+      "weight_kg": 3267.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3267.0,
+        "height_mm": 2600.0,
+        "width_mm": 3000.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-103",
+      "source_id": "WP-103",
+      "name": "Wall Panel W-A-03",
+      "status": "degraded",
+      "gross_area_m2": 9.18,
+      "net_area_m2": 7.86,
+      "net_area_convention": "union",
+      "volume_m3": 1.572,
+      "weight_kg": 3930.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3930.0,
+        "height_mm": 2700.0,
+        "width_mm": 3400.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-104",
+      "source_id": "WP-104",
+      "name": "Wall Panel W-B-01",
+      "status": "degraded",
+      "gross_area_m2": 10.26,
+      "net_area_m2": 9.06,
+      "net_area_convention": "union",
+      "volume_m3": 1.812,
+      "weight_kg": 4530.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 4530.0,
+        "height_mm": 2850.0,
+        "width_mm": 3600.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-102__dup2",
+      "source_id": "WP-102",
+      "name": "Wall Panel W-B-02",
+      "status": "degraded",
+      "gross_area_m2": 7.54,
+      "net_area_m2": 7.54,
+      "net_area_convention": "union",
+      "volume_m3": 1.508,
+      "weight_kg": 3770.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3770.0,
+        "height_mm": 2600.0,
+        "width_mm": 2900.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-107",
+      "source_id": "WP-107",
+      "name": "Wall Panel W-C-01",
+      "status": "degraded",
+      "gross_area_m2": 7.8,
+      "net_area_m2": 7.035,
+      "net_area_convention": "union",
+      "volume_m3": 1.407,
+      "weight_kg": 3517.5,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3517.5,
+        "height_mm": 2600.0,
+        "width_mm": 3000.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-108",
+      "source_id": "WP-108",
+      "name": "Wall Panel W-C-02",
+      "status": "degraded",
+      "gross_area_m2": 8.96,
+      "net_area_m2": 7.494,
+      "net_area_convention": "union",
+      "volume_m3": 1.4988,
+      "weight_kg": 3747.0,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3747.0,
+        "height_mm": 2800.0,
+        "width_mm": 3200.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    },
+    {
+      "panel_uid": "WP-109",
+      "source_id": "WP-109",
+      "name": "Wall Panel W-C-03 (perimeter mega-panel)",
+      "status": "degraded",
+      "gross_area_m2": 43.75,
+      "net_area_m2": 38.71,
+      "net_area_convention": "union",
+      "volume_m3": 9.6775,
+      "weight_kg": 24193.75,
+      "transport": {
+        "transportable": false,
+        "reasons": [
+          "weight 24193.8 kg > 12000 kg limit"
+        ],
+        "weight_kg": 24193.75,
+        "height_mm": 3500.0,
+        "width_mm": 12500.0,
+        "requires_transport_study_gt_9000mm_width": true
+      }
+    },
+    {
+      "panel_uid": "WP-110",
+      "source_id": "WP-110",
+      "name": "Wall Panel W-D-01",
+      "status": "degraded",
+      "gross_area_m2": 8.946795,
+      "net_area_m2": 7.748244,
+      "net_area_convention": "union",
+      "volume_m3": 1.549649,
+      "weight_kg": 3874.12,
+      "transport": {
+        "transportable": true,
+        "reasons": [],
+        "weight_kg": 3874.12,
+        "height_mm": 2795.0,
+        "width_mm": 3201.0,
+        "requires_transport_study_gt_9000mm_width": false
+      }
+    }
+  ],
+  "skipped_panels": [
+    {
+      "panel_uid": "WP-106",
+      "reason": "R5: missing thickness"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "question_id": "T1",
+  "question": "For this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.",
+  "started": "2026-07-14T00:24:07",
+  "events": [
+    {
+      "seq": 0,
+      "type": "llm_call",
+      "node": "plan",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "(none)",
+      "retrieved_context_tokens": 2,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: plan\nYou are the planning node of a document-grounded structural engineering agent. Classify the question, resolve references to the previous turn, and return STRICT JSON with keys: intent, panel_ids, opening_ids, scope, historical, store_decision, query.\n### QUESTION\nFor this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.\n### PREVIOUS_TURN\nnull\n### DECISIONS\n(none)",
+      "response": "{\"intent\": \"store_decision\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": {\"key\": \"net_area_convention\", \"value\": \"union\"}, \"query\": \"For this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.\"}"
+    },
+    {
+      "seq": 1,
+      "type": "llm_call",
+      "node": "draft",
+      "backend": "mock-deterministic-v1",
+      "retrieved_context": "\n- net_area_convention = union",
+      "retrieved_context_tokens": 8,
+      "budget_tokens": 1500,
+      "prompt": "### TASK: draft\nCompose the final answer from CONTEXT and TOOL_RESULTS only. Never do geometry arithmetic yourself \u2014 numbers come from tools. Return STRICT JSON with keys: answer, citations (source document ids for every factual claim), numeric_claims (tool, args, derive, value \u2014 each will be re-verified), no_answer (true when the corpus does not cover the question; never invent).\n### QUESTION\nFor this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.\n### PLAN\n{\"intent\": \"store_decision\", \"panel_ids\": [], \"opening_ids\": [], \"scope\": null, \"historical\": false, \"store_decision\": {\"key\": \"net_area_convention\", \"value\": \"union\"}, \"query\": \"For this project we decide: net area is computed with the UNION of overlapping openings, not the simple sum. Remember this as a project decision.\"}\n### DECISIONS\n- net_area_convention = union\n### GOVERNING_VALUES\n{}\n### CONTEXT\n\n### TOOL_RESULTS\n{}\n### RETRIEVAL_NOTES\n\n### CORRECTIONS\n(none)",
+      "response": "{\"answer\": \"Acknowledged. Recorded as a durable project decision: net_area_convention = union. It will be applied to all later computations in this session.\", \"citations\": [], \"numeric_claims\": [], \"no_answer\": false}"
+    },
+    {
+      "seq": 2,
+      "type": "verify",
+      "ok": true,
+      "failures": [],
+      "attempt": 1
+    },
+    {
+      "seq": 3,
+      "type": "final_answer",
+      "answer": "Acknowledged. Recorded as a durable project decision: net_area_convention = union. It will be applied to all later computations in this session.",
+      "citations": [],
+      "verified": true
+    }
+  ]
+}

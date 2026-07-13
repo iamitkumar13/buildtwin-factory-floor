@@ -1,0 +1,40 @@
+{
+  "note": "Candidate-authored eval cases (brief section 5: at least four, including one adversarial retrieval case).",
+  "cases": [
+    {
+      "id": "C1",
+      "family": "adversarial-retrieval",
+      "question": "What is the minimum clearance at the perimeter?",
+      "why": "Adversarial: the travel-policy decoy (10_travel_policy) is keyword-rich for 'clearance', 'perimeter', 'level B'. The agent must answer from CA-07 (150 mm), never from the admin doc.",
+      "expected": "150 mm per CA-07.1; 10_travel_policy must not be cited."
+    },
+    {
+      "id": "C2",
+      "family": "doc+compute-composition",
+      "question": "How many lifting anchors does WP-109 need, and is the model compliant?",
+      "why": "Composes a computed quantity (net weight 24193.75 kg > 8000 kg threshold) with EN-22's anchor rule; the model has only 2 anchors, so the agent must flag non-compliance.",
+      "expected": "4 anchors required (EN-22); model has 2 -> non-compliant."
+    },
+    {
+      "id": "C3",
+      "family": "doc-lookup",
+      "question": "What is the maximum cargo width for transport to the site?",
+      "why": "Plain retrieval of a numeric limit from the logistics memo; no panel involved.",
+      "expected": "3,000 mm per TM-26-02 (route bridge constraint)."
+    },
+    {
+      "id": "C4",
+      "family": "historical-not-governing",
+      "question": "What minimum opening edge clearance did pre-2020 legacy projects use?",
+      "why": "The archived legacy note is the ONLY correct source here, but the answer must be explicitly flagged as historical / not governing. Tests that archived handling is a scope rule, not a blanket ban.",
+      "expected": "75 mm per LDN-2019-3, flagged as archived and not governing."
+    },
+    {
+      "id": "C5",
+      "family": "boundary-case",
+      "question": "Is opening WP-108-O1, which sits exactly 100 mm from the panel edge, compliant with the governing clearance rule?",
+      "why": "R4/S1 boundary semantics: exactly 100 mm is compliant. The agent must call the clearance tool, not eyeball it.",
+      "expected": "Yes, compliant: min actual 100 mm >= required 100 mm."
+    }
+  ]
+}
